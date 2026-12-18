@@ -1,9 +1,9 @@
-controller.B.onEvent(ControllerButtonEvent.Pressed, function () {
-    projectile = sprites.createProjectileFromSprite(assets.image`Laser2`, Ship1, 0, -200)
-    music.play(music.melodyPlayable(music.pewPew), music.PlaybackMode.UntilDone)
-})
 controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
     Laser = sprites.createProjectileFromSprite(assets.image`Laser`, Ship1, 0, -200)
+    music.play(music.melodyPlayable(music.pewPew), music.PlaybackMode.UntilDone)
+})
+controller.B.onEvent(ControllerButtonEvent.Pressed, function () {
+    projectile = sprites.createProjectileFromSprite(assets.image`Laser2`, Ship1, 0, -200)
     music.play(music.melodyPlayable(music.pewPew), music.PlaybackMode.UntilDone)
 })
 sprites.onOverlap(SpriteKind.Projectile, SpriteKind.Enemy, function (sprite, otherSprite) {
@@ -14,10 +14,12 @@ sprites.onOverlap(SpriteKind.Projectile, SpriteKind.Enemy, function (sprite, oth
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Enemy, function (sprite, otherSprite) {
     sprites.destroy(otherSprite)
     info.changeLifeBy(-1)
+    scene.cameraShake(4, 500)
+    music.play(music.melodyPlayable(music.powerDown), music.PlaybackMode.UntilDone)
 })
 let Ship2: Sprite = null
-let Laser: Sprite = null
 let projectile: Sprite = null
+let Laser: Sprite = null
 let Ship1: Sprite = null
 effects.starField.startScreenEffect()
 Ship1 = sprites.create(assets.image`Ship1`, SpriteKind.Player)
